@@ -1,0 +1,36 @@
+﻿@model List<Departamento>
+
+<h1>Departamentos</h1>
+
+<br />
+<hr />
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Localidad</th>
+        <th></th>
+    </thead>
+    <tbody>
+        @foreach (Departamento departamento in Model)
+        {
+            <tr>
+                <td>@departamento.IDDepartamento</td>
+                <td>@departamento.Nombre</td>
+                <td>@departamento.Localidad</td>
+                <td>
+                    @Html.ActionLink("Delete", "Delete", "Departamentos",
+                        new {id = @departamento.IDDepartamento},
+                        new {@class = "btn btn-danger"})
+                </td>
+                <td>
+                    @Html.ActionLink("Modificar", "Update", "Departamentos",
+                        new { id = @departamento.IDDepartamento },
+                        new { @class = "btn btn-warning" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
